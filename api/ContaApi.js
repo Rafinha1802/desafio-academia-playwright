@@ -13,7 +13,7 @@ export class ContaApi {
     return await this.request.get('/api/banking/account');
   }
 
-  async depositar(token, valor, descricao = 'Depósito pelo desafio') {
+  async depositar(token, valor, descricao) {
     return await this.request.post('/api/banking/deposits', {
       headers: { Authorization: `Bearer ${token}` },
       data: { amount: valor, description: descricao },
